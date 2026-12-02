@@ -1,0 +1,17 @@
+{
+    "node-1": 
+    {
+        "ip": "1",
+        "priority": 1
+    },
+    "node-2": 
+    {
+        "ip": "2",
+        "priority": 1
+    },
+    "node-3":
+     {
+        "ip": "3",
+        "priority": 1
+    }
+}
