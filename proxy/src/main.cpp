@@ -2,23 +2,47 @@
 #include "net/sockets/ClientSocket.cpp"
 #include "net/sockets/BackendSocket.cpp"
 #include "net/SocketsComunication.cpp"
+#include <nlohmann/json.hpp>
+#include <fstream>
+#include <vector>
+#include "./util/Keypressed.cpp"
+
+
+using json = nlohmann::json;
+
+
 
 int main(){
+    BackendSocket* backendSocket = new BackendSocket();
+
+    std::fstream f("../config/ip_nodes.json");
+    json nodes = json::parse(f);
+
     MainSocket* mainSocket = new MainSocket;
     int server_fd = mainSocket->connect();
 
     ClientSocket* clientSocket = new ClientSocket(server_fd);
     int client_fd = clientSocket->connect();
 
-    BackendSocket* backendSocket = new BackendSocket();
+    std::vector<int> backend_fds;
 
-    const char* node = "172.25.0.3";
+    for(const auto& [node_name, node_config] : nodes.items()){
+        std::string node_ip = node_config["ip"];
 
-    int backend_fd = backendSocket->connect(node);
+        int backend_fd = backendSocket->connect(node_ip.c_str());
+        backend_fds.push_back(backend_fd);
+    }
+    while(true){
+        SocketsComunication::request(client_fd, backend_fds[0]);
+        if (keyPressed()){
+            break;
+        }
+    }
 
-    SocketsComunication::request(client_fd, backend_fd);
-
-    close(backend_fd);
+    for(int backend_fd : backend_fds){
+        close(backend_fd);
+        
+    }
     close(server_fd);
     close(client_fd);
 

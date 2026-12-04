@@ -30,5 +30,7 @@ class SocketsComunication{
             }
 
             SocketAuxiliar::write_all(client_fd, bufferResponse, static_cast<size_t>(bytes_read_response));
+
+            close(client_fd);
         }
 };
