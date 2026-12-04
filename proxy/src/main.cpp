@@ -15,7 +15,7 @@ using json = nlohmann::json;
 int main(){
     BackendSocket* backendSocket = new BackendSocket();
 
-    std::ifstream f("/src/src/config/ip_nodes.json");
+    std::ifstream f("/app/config/ip_nodes.json");
     json nodes = json::parse(f);
 
     MainSocket* mainSocket = new MainSocket;
