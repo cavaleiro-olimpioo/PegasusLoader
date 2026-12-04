@@ -15,7 +15,7 @@ COPY . .
 RUN g++ -std=c++20 -O2 -Wall -Wextra -o proxy \
     src/main.cpp \
     src/util/SocketAuxiliar.cpp \
-    src/util/Keypressed.cpp \
+    src/util/Keypressed.hpp \
     src/net/SocketsComunication.cpp \
     src/net/sockets/MainSocket.cpp \
     src/net/sockets/ClientSocket.cpp \
