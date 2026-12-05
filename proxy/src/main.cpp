@@ -22,7 +22,8 @@ int main(){
     int server_fd = mainSocket->connect();
 
     ClientSocket* clientSocket = new ClientSocket(server_fd);
-    
+    int client_fd;
+
     std::vector<int> backend_fds;
 
     for(const auto& [node_name, node_config] : nodes.items()){
@@ -32,7 +33,7 @@ int main(){
         backend_fds.push_back(backend_fd);
     }
     while(true){
-        int client_fd = clientSocket->connect();
+        client_fd = clientSocket->connect();
         SocketsComunication::request(client_fd, backend_fds[0]);
         if (keyPressed()){
             break;
