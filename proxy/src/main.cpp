@@ -6,13 +6,16 @@
 #include <fstream>
 #include <vector>
 #include "./util/Keypressed.hpp"
-
+#include "balancer/types/RoundRobin.cpp"
 
 using json = nlohmann::json;
 
-
+std::string typeBalancer = "round_robin";
 
 int main(){
+    int rtn[2] = {0, 0};
+
+
     BackendSocket* backendSocket = new BackendSocket();
 
     std::ifstream f("/app/config/ip_nodes.json");
@@ -32,9 +35,20 @@ int main(){
         int backend_fd = backendSocket->connect(node_ip.c_str());
         backend_fds.push_back(backend_fd);
     }
+
     while(true){
-        client_fd = clientSocket->connect();
-        SocketsComunication::request(client_fd, backend_fds[0]);
+        if(typeBalancer == "round_robin"){
+            RoundRobin* roundRobin = new RoundRobin(nodes, backend_fds, rtn[1]);
+
+            int* addr_rtn = roundRobin->getValue();
+
+            rtn[0] = addr_rtn[0];
+            rtn[1] = addr_rtn[1];
+
+            delete(roundRobin);
+        }
+
+        SocketsComunication::request(client_fd, rtn[0]);
         if (keyPressed()){
             break;
         }
