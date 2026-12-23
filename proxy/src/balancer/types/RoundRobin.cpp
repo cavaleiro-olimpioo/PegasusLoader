@@ -12,6 +12,8 @@ class RoundRobin{
             if (node_actual >= static_cast<int>(nodes.size())){
                 node_actual = 0;
             }
+            
+
             rtn[0] = nodes_fds[node_actual];
             rtn[1] = node_actual;
             return rtn;
