@@ -25,7 +25,7 @@ int main(){
     int server_fd = mainSocket->connect();
 
     ClientSocket* clientSocket = new ClientSocket(server_fd);
-    int client_fd;
+    int client_fd = -1;
 
     std::vector<int> backend_fds;
 
@@ -36,21 +36,42 @@ int main(){
         backend_fds.push_back(backend_fd);
     }
 
+    std::cout << "Fds de nodes e do main definidos" << std::endl;
+
     while(true){
-        if(typeBalancer == "round_robin"){
-            RoundRobin* roundRobin = new RoundRobin(nodes, backend_fds, rtn[1]);
+        client_fd = clientSocket->connect();
+        if(client_fd == -1){
+            std::cout << "Nenhum client detectado" << std::endl;
+            if (keyPressed()){
+                break;
+            }
+        } else {
+            std::cout << "Client detectado!!" << std::endl;
+            if(typeBalancer == "round_robin"){
+                RoundRobin* roundRobin = new RoundRobin(nodes, backend_fds, rtn[1]);
 
-            int* addr_rtn = roundRobin->getValue();
+                std::cout << "Round Robin selecionado" << std::endl;
 
-            rtn[0] = addr_rtn[0];
-            rtn[1] = addr_rtn[1];
+                
+                int* addr_rtn = roundRobin->getValue();
 
-            delete(roundRobin);
-        }
+                rtn[0] = addr_rtn[0];
+                rtn[1] = addr_rtn[1];
 
-        SocketsComunication::request(client_fd, rtn[0]);
-        if (keyPressed()){
-            break;
+                std::cout << rtn[0] << rtn[1] << std::endl;
+
+                delete(roundRobin);
+            }
+
+            SocketsComunication::request(client_fd, rtn[0]);
+
+            std::cout << "request feito" << std::endl;
+
+            close(client_fd);
+            client_fd = -1;
+            if (keyPressed()){
+                break;
+            }
         }
     }
 
@@ -59,7 +80,7 @@ int main(){
         
     }
     close(server_fd);
-    close(client_fd);
+
 
     delete backendSocket;
     delete mainSocket;
