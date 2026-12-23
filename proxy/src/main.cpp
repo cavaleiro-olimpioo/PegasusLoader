@@ -48,7 +48,7 @@ int main(){
         } else {
             std::cout << "Client detectado!!" << std::endl;
             if(typeBalancer == "round_robin"){
-                RoundRobin* roundRobin = new RoundRobin(nodes, backend_fds, rtn[1]);
+                RoundRobin* roundRobin = new RoundRobin(backend_fds, nodes, rtn[1]);
 
                 std::cout << "Round Robin selecionado" << std::endl;
 
