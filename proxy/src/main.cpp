@@ -29,16 +29,7 @@ int main(){
 
     std::vector<int> backend_fds;
 
-    for(const auto& [node_name, node_config] : nodes.items()){
-        std::string node_ip = node_config["ip"];
-
-        int backend_fd = backendSocket->connect(node_ip.c_str());
-
-        std::cout << "fd do node: " << backend_fd << std::endl;
-
-        backend_fds.push_back(backend_fd);
-    }
-
+    
     std::cout << "Fds de nodes e do main definidos" << std::endl;
 
     while(true){
@@ -49,6 +40,20 @@ int main(){
                 break;
             }
         } else {
+
+
+            for(const auto& [node_name, node_config] : nodes.items()){
+                std::string node_ip = node_config["ip"];
+
+                int backend_fd = backendSocket->connect(node_ip.c_str());
+
+                std::cout << "fd do node: " << backend_fd << std::endl;
+
+                backend_fds.push_back(backend_fd);
+            }
+
+
+
             std::cout << "Client detectado!!" << std::endl;
             if(typeBalancer == "round_robin"){
                 RoundRobin* roundRobin = new RoundRobin(backend_fds, nodes, rtn[1]);
@@ -73,18 +78,18 @@ int main(){
 
             close(client_fd);
             client_fd = -1;
+            
+            for(int backend_fd : backend_fds){
+                close(backend_fd);
+            }
+            
+
             if (keyPressed()){
                 break;
             }
         }
     }
-
-    for(int backend_fd : backend_fds){
-        close(backend_fd);
-        
-    }
     close(server_fd);
-
 
     delete backendSocket;
     delete mainSocket;
