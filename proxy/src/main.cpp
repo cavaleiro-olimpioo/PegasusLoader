@@ -63,8 +63,7 @@ int main(){
 
                 std::cout << rtn[0] << rtn[1] << std::endl;
 
-                rtn[0] += 1;
-
+            
                 delete(roundRobin);
             }
 

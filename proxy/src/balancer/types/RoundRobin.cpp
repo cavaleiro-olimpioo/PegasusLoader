@@ -12,10 +12,17 @@ class RoundRobin{
             if (node_actual >= static_cast<int>(nodes.size())){
                 node_actual = 0;
             }
+
+            std::cout << "node_actual: " << node_actual << std::endl;
+
+            std::cout << "fd do node atual: " << nodes_fds[node_actual];
             
 
             rtn[0] = nodes_fds[node_actual];
             rtn[1] = node_actual;
+
+            
+
             return rtn;
         }
 
