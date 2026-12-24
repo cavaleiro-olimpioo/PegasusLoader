@@ -19,9 +19,16 @@ class SocketsComunication{
 
             bufferRequest[bytes_read_request] = '\0';
 
+            std::cout << "Request recebido do client: " << bufferRequest << " fd do back: "  << backend_fd << std::endl;
+
+            
+            
             SocketAuxiliar::write_all(backend_fd, bufferRequest, static_cast<size_t>(bytes_read_request));
 
             ssize_t bytes_read_response = read(backend_fd, bufferResponse, sizeof(bufferResponse) -1);
+
+            std::cout << "Response recebido do servidor: " << bufferResponse << " fd do back: "  << backend_fd << std::endl;
+
             bufferResponse[bytes_read_response] = '\0';
 
             if (bytes_read_response < 0){
