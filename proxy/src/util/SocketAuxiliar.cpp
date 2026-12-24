@@ -8,12 +8,15 @@ class SocketAuxiliar{
         static ssize_t write_all(int fd, const char* data, size_t len){
             size_t total_sent = 0;
 
+            std::cout << "fd do write_all: " << fd << " data: " << data << " len:" << len << std::endl;
+
             while (total_sent < len){
                 ssize_t sent = write(fd, data + total_sent, len - total_sent);
 
                 if (sent < 0){
                     if (errno == EINTR){
-                        std::cout << "[ERRO] errno: " << errno << std::endl;
+                        std::cout << "[ERRO] errno: " << errno << " " << strerror(32) << std::endl;
+                        
                         continue;
                     }
 
