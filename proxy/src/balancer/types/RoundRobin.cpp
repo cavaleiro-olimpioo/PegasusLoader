@@ -11,6 +11,8 @@ class RoundRobin{
         int* getValue(){
             if (node_actual >= static_cast<int>(nodes.size())){
                 node_actual = 0;
+            } else {
+                node_actual += 1;
             }
 
             std::cout << "node_actual: " << node_actual << std::endl;
