@@ -1,6 +1,6 @@
 #include <nlohmann/json.hpp>
 #include <vector>
-
+#include <iostream>
 
 class RoundRobin{
     public:
