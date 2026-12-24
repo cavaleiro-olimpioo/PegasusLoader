@@ -2,6 +2,7 @@
 #include <cerrno>
 #include <sys/types.h>
 #include <iostream>
+#include <string.h>
 
 class SocketAuxiliar{
     public:
