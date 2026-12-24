@@ -33,6 +33,9 @@ int main(){
         std::string node_ip = node_config["ip"];
 
         int backend_fd = backendSocket->connect(node_ip.c_str());
+
+        std::cout << "fd do node: " << backend_fd << std::endl;
+
         backend_fds.push_back(backend_fd);
     }
 
