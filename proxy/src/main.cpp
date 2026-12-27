@@ -32,6 +32,16 @@ int main(){
     
     std::cout << "Fds de nodes e do main definidos" << std::endl;
 
+    for(const auto& [node_name, node_config] : nodes.items()){
+        std::string node_ip = node_config["ip"];
+
+        int backend_fd = backendSocket->connect(node_ip.c_str());
+
+        std::cout << "fd do node: " << backend_fd << std::endl;
+
+        backend_fds.push_back(backend_fd);
+    }
+
     while(true){
         client_fd = clientSocket->connect();
         if(client_fd == -1){
@@ -40,24 +50,9 @@ int main(){
                 break;
             }
         } else {
-
-
-            // Arrumar problema de otimizacão aqui
-            for(const auto& [node_name, node_config] : nodes.items()){
-                std::string node_ip = node_config["ip"];
-
-                int backend_fd = backendSocket->connect(node_ip.c_str());
-
-                std::cout << "fd do node: " << backend_fd << std::endl;
-
-                backend_fds.push_back(backend_fd);
-            }
-
-
-
             std::cout << "Client detectado!!" << std::endl;
             if(typeBalancer == "round_robin"){
-                RoundRobin* roundRobin = new RoundRobin(backend_fds, nodes, rtn[1]);
+                RoundRobin* roundRobin = new RoundRobin(nodes, rtn[1]);
 
                 std::cout << "Round Robin selecionado" << std::endl;
 
@@ -80,15 +75,14 @@ int main(){
             close(client_fd);
             client_fd = -1;
             
-            for(int backend_fd : backend_fds){
-                close(backend_fd);
-            }
-            
 
             if (keyPressed()){
                 break;
             }
         }
+    }
+    for(int backend_fd : backend_fds){
+        close(backend_fd);
     }
     close(server_fd);
 
