@@ -19,7 +19,7 @@ class SocketsComunication{
 
             bufferRequest[bytes_read_request] = '\0';
 
-            std::cout << "Request recebido do client: " << bufferRequest << " fd do back: "  << backend_fd << std::endl;
+            std::cout << "Request recebido do client: " << std::endl << "-=-=-=-=-=-=-=-=-=-=-" << bufferRequest << "-=-=-=-=-=-=-=-=-=-=-" << std::endl << "fd do back: "  << backend_fd << std::endl;
 
             
             
@@ -37,6 +37,9 @@ class SocketsComunication{
             }
 
             SocketAuxiliar::write_all(client_fd, bufferResponse, static_cast<size_t>(bytes_read_response));
+
+            memset(bufferRequest, 0x00, sizeof(bufferRequest));
+            memset(bufferResponse, 0x00, sizeof(bufferResponse));
 
             close(client_fd);
         }

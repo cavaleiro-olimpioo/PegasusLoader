@@ -17,7 +17,7 @@ class RoundRobin{
 
             std::cout << "node_actual: " << node_actual << std::endl;
 
-            std::cout << "fd do node atual: " << backend_fds[node_actual];
+            std::cout << "fd do node atual: " << backend_fds[node_actual] << std::endl;
             
 
             rtn[0] = backend_fds[node_actual];

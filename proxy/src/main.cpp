@@ -50,11 +50,9 @@ int main(){
                 break;
             }
         } else {
-            std::cout << "Client detectado!!" << std::endl;
+            std::cout << "==================== Client detectado!! ====================" << std::endl;
             if(typeBalancer == "round_robin"){
                 RoundRobin* roundRobin = new RoundRobin(backend_fds, nodes, rtn[1]);
-
-                std::cout << "Round Robin selecionado" << std::endl;
 
                 
                 int* addr_rtn = roundRobin->getValue();
@@ -62,7 +60,7 @@ int main(){
                 rtn[0] = addr_rtn[0];
                 rtn[1] = addr_rtn[1];
 
-                std::cout << rtn[0] << rtn[1] << std::endl;
+                std::cout << "valores recebidos do roundrobin" << rtn[0] << rtn[1] << std::endl;
 
             
                 delete(roundRobin);
