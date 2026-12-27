@@ -6,7 +6,7 @@ class RoundRobin{
     public:
         using json = nlohmann::json;
 
-        RoundRobin(std::vector<int> a, json b, int c) : backend_fds(a), nodes(b), node_actual(c){}
+        RoundRobin(int a, std::vector<int> b, json c) : nodes(c), node_actual(a), backend_fds(b) {}
 
         int* getValue(){
             if (node_actual >= static_cast<int>(nodes.size()) || node_actual < 0){
