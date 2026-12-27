@@ -19,7 +19,7 @@ class SocketsComunication{
 
             bufferRequest[bytes_read_request] = '\0';
 
-            std::cout << "Request recebido do client: " << std::endl << "-=-=-=-=-=-=-=-=-=-=-" << bufferRequest << "-=-=-=-=-=-=-=-=-=-=-" << std::endl << "fd do back: "  << backend_fd << std::endl;
+            std::cout << "Request recebido do client: " << std::endl << "-=-=-=-=-=-=-=-=-=-=-" << std::endl << bufferRequest << "-=-=-=-=-=-=-=-=-=-=-" << std::endl << std::endl << "fd do back: "  << backend_fd << std::endl;
 
             
             
@@ -27,7 +27,7 @@ class SocketsComunication{
 
             ssize_t bytes_read_response = read(backend_fd, bufferResponse, sizeof(bufferResponse) -1);
 
-            std::cout << "Response recebido do servidor: " << bufferResponse << " fd do back: "  << backend_fd << std::endl;
+            std::cout << "Response recebido do servidor: " << std::endl << "-=-=-=-=-=-=-=-=-=-=-" << std::endl << bufferResponse << std::endl << "-=-=-=-=-=-=-=-=-=-=-" << std::endl << " fd do back: "  << backend_fd << std::endl;
 
             bufferResponse[bytes_read_response] = '\0';
 
