@@ -42,6 +42,7 @@ int main(){
         } else {
 
 
+            // Arrumar problema de otimizacão aqui
             for(const auto& [node_name, node_config] : nodes.items()){
                 std::string node_ip = node_config["ip"];
 
