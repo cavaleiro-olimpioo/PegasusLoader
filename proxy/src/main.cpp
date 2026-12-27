@@ -13,7 +13,7 @@ using json = nlohmann::json;
 std::string typeBalancer = "round_robin";
 
 int main(){
-    int rtn[2] = {0, 0};
+    int rtn[2] = {0, -1};
 
 
     BackendSocket* backendSocket = new BackendSocket();
@@ -52,7 +52,7 @@ int main(){
         } else {
             std::cout << "Client detectado!!" << std::endl;
             if(typeBalancer == "round_robin"){
-                RoundRobin* roundRobin = new RoundRobin(nodes, rtn[1]);
+                RoundRobin* roundRobin = new RoundRobin(backend_fds, nodes, rtn[1]);
 
                 std::cout << "Round Robin selecionado" << std::endl;
 
