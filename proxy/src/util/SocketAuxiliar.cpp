@@ -9,7 +9,7 @@ class SocketAuxiliar{
         static ssize_t write_all(int fd, const char* data, size_t len){
             size_t total_sent = 0;
 
-            std::cout << "fd do write_all: " << fd << " data: " << data << " len:" << len << std::endl;
+            std::cout << "fd do write_all: " << fd << std::endl << "====================" << std::endl << "data: " << data << std::endl << "====================" << std::endl << "len:" << len << std::endl;
 
             while (total_sent < len){
                 ssize_t sent = write(fd, data + total_sent, len - total_sent);
