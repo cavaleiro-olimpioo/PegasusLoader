@@ -9,7 +9,7 @@ class RoundRobin{
         RoundRobin(int a, std::vector<int> b, json c) : nodes(c), node_actual(a), backend_fds(b) {}
 
         int* getValue(){
-            if (node_actual >= static_cast<int>(nodes.size()) || node_actual < 0){
+            if (node_actual >= static_cast<int>(nodes.size())-1 || node_actual < 0){
                 node_actual = 0;
             } else {
                 node_actual += 1;
