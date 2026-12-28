@@ -33,9 +33,10 @@ int main(){
     std::cout << "Fds de nodes e do main definidos" << std::endl;
 
     for(const auto& [node_name, node_config] : nodes.items()){
-        std::string node_ip = node_config["ip"];
+        std::string node_host = node_config["host"];
+        int node_port = node_config["port"];
 
-        int backend_fd = backendSocket->connect(node_ip.c_str());
+        int backend_fd = backendSocket->connect(node_host.c_str(), node_port);
 
         std::cout << "fd do node: " << backend_fd << std::endl;
 

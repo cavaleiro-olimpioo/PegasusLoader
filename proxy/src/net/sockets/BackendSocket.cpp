@@ -4,24 +4,34 @@
 #include <cerrno>
 #include <cstring>
 #include <arpa/inet.h>
+#include <netdb.h>
+#include <unistd.h>
 
 class BackendSocket{
     public:
-        int connect(const char* node){
-            int backend_fd = socket(AF_INET, SOCK_STREAM, 0); 
+        int connect(const std::string& host, const int port){
+            
+            addrinfo hints{}, *res = nullptr;
+            hints.ai_family = AF_INET;
+            hints.ai_socktype = SOCK_STREAM;
 
-             if (backend_fd < 0){
-                std::cout << "Falha ao criar socket de conexão ao backend: " << std::strerror(errno) << std::endl;
-                return 1;
+            std::string porta = std::to_string(port);
+
+            int err = getaddrinfo(host.c_str(), porta.c_str(), &hints, &res);
+
+            if (err != 0){
+                std::cerr << gai_strerror(err) << std::endl;
+                return -1;
             }
 
-            struct sockaddr_in address{};
-            address.sin_family = AF_INET;
-            address.sin_port = htons(3000);
-            inet_pton(AF_INET, node, &address.sin_addr);
+            int backend_fd = socket(res->ai_family, res->ai_socktype, res->ai_protocol);
 
-            ::connect(backend_fd, (struct sockaddr*)&address, sizeof(address));
-
+            if (backend_fd < 0 || ::connect(backend_fd, res->ai_addr, res->ai_addrlen) < 0) {
+                perror("connect");
+                if (backend_fd >= 0) close(backend_fd);
+                backend_fd = -1;
+            }
+            freeaddrinfo(res);
             return backend_fd;
         }
 };
