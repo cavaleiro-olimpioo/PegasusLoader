@@ -35,6 +35,12 @@ services:
           memory: 256m
     networks:
       - private
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(3000,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
 
 
   node-02:
@@ -56,6 +62,12 @@ services:
           memory: 256m
     networks:
       - private
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(3000,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
 
   node-03:
     build: ./ServerTest
@@ -76,6 +88,12 @@ services:
           memory: 256m
     networks:
       - private
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(3000,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
 
 networks:
   private:
