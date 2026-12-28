@@ -1,5 +1,12 @@
 services:
   proxy:
+  dependes_on:
+    node-01:
+      condition: service_healthy
+    node-02:
+      condition: service_healthy
+    node-03:
+      condition: service_healthy
     build: ./proxy
     ports:
       - "3000:3000"
