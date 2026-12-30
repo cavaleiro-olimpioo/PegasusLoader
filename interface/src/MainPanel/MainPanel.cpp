@@ -29,11 +29,14 @@ class MainPanel{
             std::vector<std::string> line_infos;
 
             std::string distro = Util::distro();
+            std::string cpu = Util::cpu();
+            std::string gpu = Util::gpu();
+            std::string ram = Util::ram();
 
             line_infos.push_back("\033[36;10mISO\033[m: " + distro);
-            line_infos.push_back("\033[36;10mCPU\033[m: xxx");
-            line_infos.push_back("\033[36;10mGPU\033[m: xxx");
-            line_infos.push_back("\033[36;10mMemória RAM\033[m: xxx");
+            line_infos.push_back("\033[36;10mCPU\033[m: " + cpu);
+            line_infos.push_back("\033[36;10mGPU\033[m: " + gpu);
+            line_infos.push_back("\033[36;10mMemória RAM\033[m: " + ram);
             line_infos.push_back("\033[36;10mVersão do sistema\033[m: 0.0.0");
             line_infos.push_back("\033[36;10mIdioma do sistema\033[m: pt_br");
             line_infos.push_back("\033[36;10mnodes configurados\033[m: 0");
