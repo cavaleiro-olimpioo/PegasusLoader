@@ -8,4 +8,6 @@ ReverseProxy/main
 
 tests
 
+.env
+
 proxy/src/config/
